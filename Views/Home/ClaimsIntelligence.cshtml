@@ -1,0 +1,170 @@
+@{ ViewData["Title"] = "AI-Enabled P&C Claims Transformation"; }
+
+<section class="page-hero"><div class="container narrow">
+  <p class="eyebrow">CASE STUDY · PROPERTY & CASUALTY INSURANCE · AI-ENABLED TRANSFORMATION</p>
+  <h1>Re-engineering P&C claims operations with an AI-enabled Claims Workbench</h1>
+  <p class="lead">A multi-insurer claims platform designed to reduce cycle time, improve operational consistency and give claims professionals better evidence, context and decision support—without surrendering accountable decisions to AI.</p>
+  <p class="case-meta">United States · Auto and property claims · 15-month delivery · 24-person team</p>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="case-metrics">
+    <article><strong>15–20 → 4–5 days</strong><span>Average claim processing time, as reported</span></article>
+    <article><strong>66%</strong><span>Fewer surveyor assignment mismatches</span></article>
+    <article><strong>15–25%</strong><span>Lower operating cost, as reported</span></article>
+    <article><strong>50%</strong><span>Higher throughput, as reported</span></article>
+  </div>
+  <p class="case-note">Outcome figures are the publicly reported results associated with this case study. They are presented as reported, not as independently audited measurements.</p>
+</div></section>
+
+<section class="section alt"><div class="container narrow">
+  <p class="eyebrow">EXECUTIVE SUMMARY</p>
+  <h2>The business problem</h2>
+  <p>Property and casualty claims operations depend on the coordinated handling of customer statements, policy details, photographs, inspection reports, estimates, correspondence and examiner reviews. In the operating environment addressed by this initiative, much of that work moved through fragmented systems and manual hand-offs. Evidence was difficult to assemble into one coherent claim view, assignment decisions could be inconsistent, and adjusters spent significant time collecting, reconciling and re-entering information.</p>
+  <p>The resulting process could take approximately a month from intake through completion. The objective was not simply to add a chatbot to the existing application. It was to redesign the operational workflow around a dedicated AI Claims Workbench, supported by a claims intelligence platform and governed service architecture, while retaining the existing custom claims application as the system of record.</p>
+  <p>The reported results included a reduction in average processing time from 15–20 days to 4–5 days, a 66% reduction in surveyor assignment mismatches, operating-cost reduction of 15–25%, and a 50% increase in throughput. Image-based damage classification was reported at greater than 80% accuracy.</p>
+</div></section>
+
+<section class="section"><div class="container narrow">
+  <p class="eyebrow">THE OPERATING CHALLENGE</p>
+  <h2>Claims work was distributed across people, documents and systems</h2>
+  <p>A typical auto or property claim could involve first notice of loss, policy and coverage context, customer communication, document collection, image review, surveyor or field inspection, estimate preparation, examiner review, decision and settlement. Each activity produced information that the next participant needed, but that information was not always available in a consistent, traceable form.</p>
+  <ul class="case-list">
+    <li><strong>Fragmented intake:</strong> customer-reported information and supporting documents arrived through different channels and needed manual consolidation.</li>
+    <li><strong>Evidence overhead:</strong> adjusters had to locate, review and compare photographs, reports, estimates and correspondence.</li>
+    <li><strong>Assignment friction:</strong> surveyor selection and reassignment could create delays and mismatches.</li>
+    <li><strong>Repeated interpretation:</strong> similar evidence could be reviewed multiple times by different participants, with limited reuse of structured observations.</li>
+    <li><strong>Human coordination:</strong> status tracking and hand-offs consumed time that could otherwise be spent on claim assessment and customer service.</li>
+  </ul>
+  <p>The design therefore had to improve information quality and workflow orchestration, not just automate isolated tasks.</p>
+</div></section>
+
+<section class="section alt"><div class="container narrow">
+  <p class="eyebrow">SOLUTION STRATEGY</p>
+  <h2>A dedicated AI Claims Workbench, not another embedded copilot</h2>
+  <p>The solution established a dedicated workbench for claims professionals. It brought claim context, evidence, AI-generated observations, recommended next actions and workflow tasks into a coherent working experience. The existing custom claims application remained the system of record; the workbench did not become a competing source of truth.</p>
+  <p>The platform was organized around four responsibilities:</p>
+  <div class="case-grid">
+    <article><h3>Claims system of record</h3><p>Retained authoritative claim and policy-related business records in the existing claims application.</p></article>
+    <article><h3>Unified evidence store</h3><p>Managed original evidence and derived artifacts with traceability, provenance and controlled access.</p></article>
+    <article><h3>Claims intelligence platform</h3><p>Converted documents, images and interactions into structured observations and useful claim context.</p></article>
+    <article><h3>AI Claims Workbench</h3><p>Presented claim context, work queues, recommendations and human review actions to claims professionals.</p></article>
+  </div>
+</div></section>
+
+<section class="section"><div class="container narrow">
+  <p class="eyebrow">PLATFORM ARCHITECTURE</p>
+  <h2>Service boundaries aligned to business capabilities</h2>
+  <p>The architecture used ten deployment and service groups to separate platform foundations from claims-domain capabilities and integration concerns:</p>
+  <ol class="case-list">
+    <li><strong>Platform Services</strong> — identity, tenant context, configuration, shared platform capabilities and operational foundations.</li>
+    <li><strong>Claims Lifecycle</strong> — claim lifecycle coordination and the core claim-facing workflow.</li>
+    <li><strong>Work Management</strong> — work queues, task assignment, workload visibility and operational coordination.</li>
+    <li><strong>Customer Interaction</strong> — customer communication and interaction workflows.</li>
+    <li><strong>Evidence Management</strong> — evidence registration, storage references, provenance and access control.</li>
+    <li><strong>Evidence Processing</strong> — document and image ingestion, extraction and transformation pipelines.</li>
+    <li><strong>Claims Intelligence</strong> — structured observations, classification and claim-level intelligence.</li>
+    <li><strong>AI Orchestration</strong> — model and workflow coordination, asynchronous execution and AI service integration.</li>
+    <li><strong>Decision Services</strong> — authoritative decision records and the Decision Ledger.</li>
+    <li><strong>Integration & Analytics</strong> — external-system integration, events, reporting and analytical access.</li>
+  </ol>
+  <p>Data ownership was aligned to service-group boundaries, with database-per-service-group and schema-per-tenant patterns. This provided logical tenant separation and clearer ownership; it should not be confused with a claim of separate physical infrastructure for every insurer.</p>
+  <h2>Evidence integrity and provenance</h2>
+  <p>A central design principle was to distinguish what was submitted from what was interpreted. The data model separated:</p>
+  <ul class="case-list">
+    <li><strong>Evidence:</strong> the original photograph, document, recording or other submitted artifact.</li>
+    <li><strong>Observation:</strong> a machine- or human-produced description of what is visible or present.</li>
+    <li><strong>Reported fact:</strong> information stated by a customer, witness or other source.</li>
+    <li><strong>Verified fact:</strong> information confirmed through an approved verification process.</li>
+    <li><strong>Inference:</strong> a conclusion or hypothesis that requires appropriate review and must not be represented as source evidence.</li>
+  </ul>
+  <p>Original evidence was retained as an immutable source artifact, while extracted text, image annotations, classifications and other derived outputs were linked back to it. This supports auditability, reprocessing and human challenge of AI-generated interpretations.</p>
+  <h2>Workflow state and decision authority</h2>
+  <p>Claim progress was represented through separate lifecycle, intake, assessment, decision and settlement status dimensions rather than one overloaded status field. Decision Services remained authoritative for decision records and the Decision Ledger; other services could consume decision status as a projection or reference, but did not become the authority for the decision itself.</p>
+  <p>That separation matters operationally: a claim can be progressing through assessment while a decision is pending, and a decision can be recorded while settlement activities remain incomplete. Distinct status dimensions make those realities visible without conflating workflow progress with decision authority.</p>
+</div></section>
+
+<section class="section alt"><div class="container narrow">
+  <p class="eyebrow">MULTIMODAL AI & AUTOMATION</p>
+  <h2>Use AI to reduce evidence-handling effort, not to obscure accountability</h2>
+  <p>The intelligence layer handled multiple evidence types, including documents, images and customer interactions. Work was split between synchronous operations where an immediate response was needed and asynchronous pipelines for heavier processing such as document extraction, image analysis and other long-running tasks.</p>
+  <p>Asynchronous processing helped isolate variable model and media-processing latency from the user-facing workflow. It also supported retries, status tracking and controlled recovery when a downstream service or model was unavailable.</p>
+  <p>AI capabilities supported extraction, classification, summarization and recommendations. The workbench made the results available in claim context, with traceability to the underlying evidence and an explicit role for human review.</p>
+</div></section>
+
+<section class="section"><div class="container narrow">
+  <p class="eyebrow">HUMAN-IN-THE-LOOP GOVERNANCE</p>
+  <h2>Recommendations were automated; accountable decisions remained with people</h2>
+  <p>The solution deliberately separated assistance from authority. Examples of the operating model included:</p>
+  <ul class="case-list">
+    <li><strong>Surveyor assignment:</strong> the system could recommend an assignment; the supervisor retained final assignment authority.</li>
+    <li><strong>Customer calls:</strong> AI could assist with customer interactions, while adjuster approval remained part of the controlled process.</li>
+    <li><strong>Settlement:</strong> calculations were deterministic and subject to examiner authority rather than delegated to a generative model.</li>
+    <li><strong>Fraud:</strong> the platform surfaced indicators for investigation; it did not autonomously issue a fraud verdict or make a referral.</li>
+  </ul>
+  <p>This approach reduced manual effort while preserving clear accountability for consequential claims decisions. It also made it possible to monitor recommendations, overrides and review patterns as part of operational governance.</p>
+</div></section>
+
+<section class="section alt"><div class="container narrow">
+  <p class="eyebrow">SECURITY, OPERATIONS & DELIVERY</p>
+  <h2>Designed for controlled multi-insurer operation</h2>
+  <p>The platform supported multiple insurers through tenant-aware configuration and logical data isolation. Tenant context and access controls were treated as cross-cutting platform concerns, rather than relying on UI-level separation alone. Retention and legal-hold requirements, audit trails, idempotency and outbox patterns were included in the architecture to support reliable operations and traceable processing.</p>
+  <p>The delivery environment used Azure and AKS, infrastructure-as-code with Bicep, and GitHub Enterprise / GitHub Actions. Workload identity and deployment access used OIDC with Entra ID; secrets were managed through Key Vault. The engineering controls included software bills of materials, artifact signing and provenance, vulnerability and license checks, and rolling deployment practices.</p>
+  <p>The initiative was delivered over 15 months by a 24-person team using two-week Agile sprints. Delivery practices included CI/CD, automated and manual testing, synthetic load data, model validation, monitoring and regular CTO-level reviews. This combined product delivery with platform, security, model and operational readiness activities.</p>
+</div></section>
+
+<section class="section"><div class="container narrow">
+  <p class="eyebrow">REPORTED BUSINESS & TECHNOLOGY OUTCOMES</p>
+  <h2>Improved cycle time, throughput and operational consistency</h2>
+  <div class="case-table-wrap"><table class="case-table">
+    <thead><tr><th>Measure</th><th>Reported result</th><th>Executive relevance</th></tr></thead>
+    <tbody>
+      <tr><td>Average claim processing time</td><td>15–20 days reduced to 4–5 days</td><td>Faster claim resolution and reduced elapsed handling time.</td></tr>
+      <tr><td>Surveyor assignment mismatches</td><td>Reduced by 66%</td><td>Better assignment consistency and fewer avoidable hand-offs.</td></tr>
+      <tr><td>Operating cost</td><td>Reduced by 15–25%</td><td>Lower cost to operate the claims process.</td></tr>
+      <tr><td>Damage image classification</td><td>Greater than 80% reported accuracy</td><td>Useful classification support, with human review retained.</td></tr>
+      <tr><td>API latency</td><td>p95 reported at 1.5–2 seconds</td><td>Measured responsiveness for the relevant API workload.</td></tr>
+      <tr><td>Throughput</td><td>Increased by 50%</td><td>Higher operational processing capacity.</td></tr>
+      <tr><td>Compliance</td><td>SOC 2 compliance reported</td><td>Security and control posture for enterprise operation.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="case-note">These figures are the reported outcomes associated with the original public case study. The available case-study material does not define every metric's baseline, sample size, measurement window or calculation method; readers should treat them as reported results rather than independently validated benchmarks.</p>
+</div></section>
+
+<section class="section alt"><div class="container narrow">
+  <p class="eyebrow">THE CFO VIEW</p>
+  <h2>Translate operational improvement into financial control</h2>
+  <p>For a CFO, the value of claims transformation is not captured by model accuracy or automation volume alone. The economic case should connect the operating model to measurable unit economics:</p>
+  <ul class="case-list">
+    <li>Cost per claim and handling hours per claim.</li>
+    <li>Adjuster capacity, utilization and the proportion of time spent on evidence administration versus assessment.</li>
+    <li>Surveyor assignment and reassignment rates, including the cost of avoidable mismatches.</li>
+    <li>Report turnaround time and the impact of delays on the overall claim cycle.</li>
+    <li>Settlement leakage, recovery and fraud-investigation yield—measured without treating an AI indicator as a fraud finding.</li>
+    <li>AI cost per claim, including inference, document and image processing, exception handling and human review.</li>
+    <li>Recommendation acceptance, override and escalation rates, segmented by workflow and claim type.</li>
+  </ul>
+  <p>These measures help distinguish genuine productivity and cost improvements from simple task displacement. They also make the ongoing economics of AI visible as claim volumes, model usage and exception rates change.</p>
+</div></section>
+
+<section class="section"><div class="container narrow">
+  <p class="eyebrow">THE CTO VIEW</p>
+  <h2>Architecture choices that make AI governable in production</h2>
+  <p>For a CTO, the case illustrates several practical decisions: preserve the system of record; establish explicit service and data ownership; treat evidence provenance as a first-class capability; separate workflow status from authoritative decisions; use asynchronous processing for variable-latency AI workloads; and keep human authority explicit for consequential actions.</p>
+  <p>Multi-tenant design also requires more than adding a tenant identifier to a request. Tenant context must be enforced consistently across identity, authorization, data access, storage, events, configuration, observability and support operations. Likewise, model quality must be monitored in the context of downstream workflow outcomes, not reduced to a single aggregate accuracy figure.</p>
+</div></section>
+
+<section class="section alt"><div class="container narrow">
+  <p class="eyebrow">LESSONS</p>
+  <h2>What made the transformation sustainable</h2>
+  <ol class="case-list">
+    <li><strong>Design around the work, not the model.</strong> The workbench and workflow were the product; AI was a capability within them.</li>
+    <li><strong>Protect evidence provenance.</strong> A model-generated observation must remain distinguishable from original evidence and verified fact.</li>
+    <li><strong>Make authority explicit.</strong> Recommendations, calculations, decisions and approvals need distinct owners.</li>
+    <li><strong>Keep service boundaries meaningful.</strong> Data ownership and status semantics should follow business responsibilities.</li>
+    <li><strong>Measure unit economics.</strong> Throughput, cycle time, cost per claim and human review effort reveal more than automation counts alone.</li>
+    <li><strong>Engineer for operations from the beginning.</strong> Security controls, observability, retries, audit, retention and deployment safety are core product capabilities.</li>
+  </ol>
+</div></section>
+
+<section class="cta"><div class="container cta-inner"><div><p class="eyebrow">AUTHOR</p><h2>Deepkumar Janardhanan</h2><p>Technology executive with experience across enterprise architecture, AI-enabled transformation, global delivery, commercial operations and B2B technology marketing.</p></div><a class="button primary" href="/Home/Contact">Contact</a></div></section>
