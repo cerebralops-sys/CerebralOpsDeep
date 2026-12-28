@@ -1,0 +1,86 @@
+name: Build and deploy to AccuWeb Plesk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plesk-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore DeepExecutive.csproj
+
+      - name: Build
+        run: dotnet build DeepExecutive.csproj --configuration Release --no-restore
+
+      - name: Publish
+        run: dotnet publish DeepExecutive.csproj --configuration Release --no-build --output "${{ github.workspace }}\\publish"
+
+      - name: Install Microsoft Web Deploy
+        shell: pwsh
+        run: |
+          choco install webdeploy --version=4.0.20260713 --yes --no-progress
+          if ($LASTEXITCODE -ne 0) {
+            throw "Web Deploy installation failed with exit code $LASTEXITCODE"
+          }
+
+      - name: Deploy to AccuWeb Plesk
+        shell: pwsh
+        env:
+          PLESK_DEPLOY_USER: ${{ secrets.PLESK_DEPLOY_USER }}
+          PLESK_DEPLOY_PASSWORD: ${{ secrets.PLESK_DEPLOY_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:PLESK_DEPLOY_USER) -or
+              [string]::IsNullOrWhiteSpace($env:PLESK_DEPLOY_PASSWORD)) {
+            throw "Add PLESK_DEPLOY_USER and PLESK_DEPLOY_PASSWORD in GitHub repository Actions secrets."
+          }
+
+          $msdeploy = Get-ChildItem -Path @(
+            "$env:ProgramFiles\\IIS",
+            "${env:ProgramFiles(x86)}\\IIS"
+          ) -Filter msdeploy.exe -Recurse -ErrorAction SilentlyContinue |
+            Select-Object -First 1 -ExpandProperty FullName
+
+          if (-not $msdeploy) {
+            throw "msdeploy.exe was not found after installing Web Deploy."
+          }
+
+          $publishPath = Join-Path $env:GITHUB_WORKSPACE "publish"
+          if (-not (Test-Path (Join-Path $publishPath "DeepExecutive.dll"))) {
+            throw "Publish output is missing DeepExecutive.dll."
+          }
+
+          $endpoint = "https://deep.cerebralops.in:8172/msdeploy.axd?site=deep.cerebralops.in"
+          $site = "deep.cerebralops.in"
+
+          $arguments = @(
+            "-verb:sync"
+            "-allowUntrusted"
+            "-source:contentPath=$publishPath"
+            "-dest:contentPath=$site,computerName=$endpoint,userName=$env:PLESK_DEPLOY_USER,password=$env:PLESK_DEPLOY_PASSWORD,authType=Basic"
+            "-enableRule:AppOffline"
+            "-skip:objectName=dirPath,absolutePath=App_Data"
+            "-verbose"
+          )
+
+          & $msdeploy @arguments
+          if ($LASTEXITCODE -ne 0) {
+            throw "Web Deploy failed with exit code $LASTEXITCODE"
+          }
