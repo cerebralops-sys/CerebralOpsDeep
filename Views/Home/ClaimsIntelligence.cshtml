@@ -99,6 +99,18 @@
 </div></section>
 
 <section class="section"><div class="container narrow">
+  <p class="eyebrow">2023 TECHNOLOGY STACK</p>
+  <h2>A polyglot, containerised architecture across two cloud environments</h2>
+  <div class="case-grid">
+    <article><h3>Cloud & infrastructure</h3><p>Microsoft Azure · AWS · Docker · Kubernetes</p></article>
+    <article><h3>Application engineering</h3><p>C# · ASP.NET Core · TypeScript · NestJS</p></article>
+    <article><h3>AI & evidence processing</h3><p>Python · FastAPI · Tesseract OCR · Traditional NLP · Computer Vision</p></article>
+    <article><h3>Data & retrieval</h3><p>PostgreSQL · MongoDB · Chroma vector database</p></article>
+  </div>
+  <p class="case-note">This stack reflects the reconstructed 2023 implementation. The OCR engine is identified as Tesseract; the specific NLP and computer-vision model versions, and the service-by-service allocation across Azure and AWS, are not specified here.</p>
+</div></section>
+
+<section class="section"><div class="container narrow">
   <p class="eyebrow">HUMAN-IN-THE-LOOP GOVERNANCE</p>
   <h2>Recommendations were automated; accountable decisions remained with people</h2>
   <p>The solution deliberately separated assistance from authority. Examples of the operating model included:</p>
@@ -115,7 +127,7 @@
   <p class="eyebrow">SECURITY, OPERATIONS & DELIVERY</p>
   <h2>Designed for controlled multi-insurer operation</h2>
   <p>The platform supported multiple insurers through tenant-aware configuration and logical data isolation. Tenant context and access controls were treated as cross-cutting platform concerns, rather than relying on UI-level separation alone. Retention and legal-hold requirements, audit trails, idempotency and outbox patterns were included in the architecture to support reliable operations and traceable processing.</p>
-  <p>The delivery environment used Azure and AKS, infrastructure-as-code with Bicep, and GitHub Enterprise / GitHub Actions. Workload identity and deployment access used OIDC with Entra ID; secrets were managed through Key Vault. The engineering controls included software bills of materials, artifact signing and provenance, vulnerability and license checks, and rolling deployment practices.</p>
+  <p>The platform used a hybrid cloud footprint across Microsoft Azure and AWS, with services hosted on both providers. Docker containers and Kubernetes were used to package and orchestrate selected microservices. The implementation combined C# / ASP.NET Core business services, TypeScript / NestJS application services, and Python / FastAPI services for AI and evidence processing. PostgreSQL and MongoDB supported application data, while Chroma provided vector storage for embedding-based retrieval. Tesseract OCR was used for document text extraction. The exact placement of individual services across Azure and AWS is not represented here because that deployment mapping has not been reconstructed.</p>
   <p>The initiative was delivered over 15 months by a 24-person team using two-week Agile sprints. Delivery practices included CI/CD, automated and manual testing, synthetic load data, model validation, monitoring and regular CTO-level reviews. This combined product delivery with platform, security, model and operational readiness activities.</p>
 </div></section>
 
