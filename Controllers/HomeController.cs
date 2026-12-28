@@ -31,6 +31,7 @@ public class HomeController : Controller
     public IActionResult Profile() => View();
     public IActionResult Experience() => View();
     public IActionResult CaseStudies() => View();
+    public IActionResult ClaimsIntelligence() => View();
     public IActionResult Capabilities() => View();
     public IActionResult Resume() => View();
     public IActionResult Contact() => View();
