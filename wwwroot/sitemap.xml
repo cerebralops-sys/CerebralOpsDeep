@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url>
-  <url><loc>/Home/Profile</loc></url>
-  <url><loc>/Home/Experience</loc></url>
-  <url><loc>/Home/CaseStudies</loc></url>
-  <url><loc>/Home/Capabilities</loc></url>
-  <url><loc>/Home/Resume</loc></url>
-  <url><loc>/Home/Contact</loc></url>
+  <url><loc>https://deep.cerebralops.in/</loc></url>
+  <url><loc>https://deep.cerebralops.in/Home/Profile</loc></url>
+  <url><loc>https://deep.cerebralops.in/Home/Experience</loc></url>
+  <url><loc>https://deep.cerebralops.in/Home/CaseStudies</loc></url>
+  <url><loc>https://deep.cerebralops.in/Home/ClaimsIntelligence</loc></url>
+  <url><loc>https://deep.cerebralops.in/Home/Capabilities</loc></url>
+  <url><loc>https://deep.cerebralops.in/Home/Resume</loc></url>
+  <url><loc>https://deep.cerebralops.in/Home/Contact</loc></url>
 </urlset>
