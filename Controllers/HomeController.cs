@@ -13,7 +13,7 @@ public class HomeController : Controller
             Designations = "Chief Delivery Officer | Global Delivery & Client Operations",
             Positioning = "Technology, Delivery & Business Leadership",
             Introduction = "30+ years across technology and global delivery, complemented by approximately 18 years of B2B marketing experience.",
-            ProofPoints = new[] { "30+ Years", "700+ People Leadership Scope", "400 People at Experion", "30+ Projects & Engagements", "18 Years Marketing Experience" },
+            ProofPoints = new[] { "30+ Years", "800+ People Leadership Scope", "$16M+ Portfolio", "13% Annual Growth", "40%–95% Delivery Improvement" },
             CaseStudies = new[]
             {
                 new CaseStudyCard("Global Delivery & Client Operations", "Delivery Leadership", "Portfolio, client, commercial and organisational leadership across complex technology engagements."),
